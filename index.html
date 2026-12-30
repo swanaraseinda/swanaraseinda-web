@@ -400,17 +400,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .announce-sub{font-size:12.5px}
   }
 
-  /* 14 nama tidak muat satu baris (butuh ~2100px), jadi selalu grid.
-     14 = 7x2, 5+5+4, 4+4+4+2, 2x7 -- kolomnya dipilih supaya baris terakhir
-     tidak terlalu timpang, dan garis pemisah di awal tiap baris dimatikan. */
+  /* 19 nama tidak muat satu baris. Pakai flex-wrap, bukan grid: di grid baris
+     terakhir yang tidak penuh selalu nempel kiri, sedangkan justify-content:
+     center di flex bikin sisanya rata tengah. Lebar tiap kolom tetap dikunci
+     100%/n supaya baris yang penuh tetap sejajar seperti grid.
+     19 = 7+7+5, 5+5+5+4, 4x4+3, 2x9+1; garis pemisah di awal tiap baris mati.
+     min-width:0 wajib -- tanpa itu label panjang ("TOURISM & RECREATION")
+     bikin item melar melewati jatahnya dan barisnya pecah. */
   .announce-list{
     list-style:none;margin:0 auto;padding:0;
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-    justify-items:center;row-gap:20px;max-width:1210px;
+    display:flex;flex-wrap:wrap;justify-content:center;
+    row-gap:20px;max-width:1210px;
   }
   .announce-list li{
+    flex:0 0 calc(100% / 7);min-width:0;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
-    width:100%;padding:2px clamp(8px,1vw,16px);
+    padding:2px clamp(8px,1vw,16px);
     border-left:1px solid var(--line);text-align:center;
   }
   .announce-list li:nth-child(7n+1){border-left:none}
@@ -429,17 +434,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color:var(--faint);line-height:1.3;text-wrap:balance;
   }
   @media(max-width:1210px){
-    .announce-list{grid-template-columns:repeat(5,minmax(0,1fr));max-width:900px}
+    .announce-list{max-width:900px}
+    .announce-list li{flex-basis:calc(100% / 5)}
     .announce-list li:nth-child(7n+1){border-left:1px solid var(--line)}
     .announce-list li:nth-child(5n+1){border-left:none}
   }
   @media(max-width:900px){
-    .announce-list{grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px}
+    .announce-list{max-width:720px}
+    .announce-list li{flex-basis:calc(100% / 4)}
     .announce-list li:nth-child(5n+1){border-left:1px solid var(--line)}
     .announce-list li:nth-child(4n+1){border-left:none}
   }
   @media(max-width:760px){
-    .announce-list{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;row-gap:16px}
+    .announce-list{max-width:420px;row-gap:16px}
+    .announce-list li{flex-basis:calc(100% / 2)}
     /* :nth-child(n) menyamakan bobot dengan aturan nth-child di breakpoint
        atasnya; tanpa itu garis pemisah dari aturan 5n+1 masih tembus ke HP */
     .announce-list li:nth-child(n){border-left:none;padding:2px 8px}
@@ -886,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="announce-in">
     <span class="announce-label"><i></i>Newly onboarded &middot; 2026</span>
     <p class="announce-greet">Welcome aboard<span>.</span></p>
-    <p class="announce-sub">Fourteen brands joined the roster this year — and the work starts now.</p>
+    <p class="announce-sub">Nineteen brands joined the roster this year — and the work starts now.</p>
     <ul class="announce-list">
       <li><b>MB Store</b><small>Technology Retail</small></li>
       <li><b>New Store</b><small>Technology Retail</small></li>
@@ -902,6 +910,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><b>Morenos</b><small>F&amp;B</small></li>
       <li><b>Habitaas</b><small>F&amp;B</small></li>
       <li><b>Karsa Land</b><small>Tourism &amp; Recreation</small></li>
+      <li><b>Betterhalf</b><small>Fashion</small></li>
+      <li><b>Malilkids</b><small>Mother &amp; Baby</small></li>
+      <li><b>The Kind Club</b><small>Fashion &middot; Kidswear</small></li>
+      <li><b>The NU Episode</b><small>Fashion &middot; Women&rsquo;s Wear</small></li>
+      <li><b>Sekarmekar</b><small>Fashion &middot; Women&rsquo;s Wear</small></li>
     </ul>
   </div>
 </div>
@@ -1054,10 +1067,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <div class="marquee-set">
-      <span>Nokha</span><i>✦</i><span>Arei Outdoorgear</span><i>✦</i><span>Cartenz Tactical</span><i>✦</i><span>Tracker.id</span><i>✦</i><span>Season Bags</span><i>✦</i><span>Track Bags</span><i>✦</i><span>Capslock Ltd.</span><i>✦</i><span>Papersmooth</span><i>✦</i><span>Flicworld</span><i>✦</i><span>Wadezig</span><i>✦</i><span>KITC</span><i>✦</i><span>SYMA Utilized</span><i>✦</i><span>Manajemen Qalbu</span><i>✦</i><span>MOMMYINDO</span><i>✦</i><span>MB Store</span><i>✦</i><span>New Store</span><i>✦</i><span>Hi Store</span><i>✦</i><span>Terra Beaute</span><i>✦</i><span>Holdstore</span><i>✦</i><span>SJT Company</span><i>✦</i><span>Klab Serru</span><i>✦</i><span>Al_Anbiyaa'</span><i>✦</i><span>Easea</span><i>✦</i><span>Mirra Chollect</span><i>✦</i><span>Bloome Botanical</span><i>✦</i><span>Thenthic</span><i>✦</i><span>Puresoul Bag</span><i>✦</i><span>Super01Store</span><i>✦</i><span>Schouten</span><i>✦</i><span>Fibre First</span><i>✦</i><span>Setiap Hari Production</span><i>✦</i><span>Okinawa Sushi</span><i>✦</i><span>Morenos</span><i>✦</i><span>Habitaas</span><i>✦</i><span>Karsa Land</span><i>✦</i>
+      <span>Nokha</span><i>✦</i><span>Arei Outdoorgear</span><i>✦</i><span>Cartenz Tactical</span><i>✦</i><span>Tracker.id</span><i>✦</i><span>Season Bags</span><i>✦</i><span>Track Bags</span><i>✦</i><span>Capslock Ltd.</span><i>✦</i><span>Papersmooth</span><i>✦</i><span>Flicworld</span><i>✦</i><span>Wadezig</span><i>✦</i><span>KITC</span><i>✦</i><span>SYMA Utilized</span><i>✦</i><span>Manajemen Qalbu</span><i>✦</i><span>MOMMYINDO</span><i>✦</i><span>MB Store</span><i>✦</i><span>New Store</span><i>✦</i><span>Hi Store</span><i>✦</i><span>Terra Beaute</span><i>✦</i><span>Holdstore</span><i>✦</i><span>SJT Company</span><i>✦</i><span>Klab Serru</span><i>✦</i><span>Al_Anbiyaa'</span><i>✦</i><span>Easea</span><i>✦</i><span>Mirra Chollect</span><i>✦</i><span>Bloome Botanical</span><i>✦</i><span>Thenthic</span><i>✦</i><span>Puresoul Bag</span><i>✦</i><span>Super01Store</span><i>✦</i><span>Schouten</span><i>✦</i><span>Fibre First</span><i>✦</i><span>Setiap Hari Production</span><i>✦</i><span>Okinawa Sushi</span><i>✦</i><span>Morenos</span><i>✦</i><span>Habitaas</span><i>✦</i><span>Karsa Land</span><i>✦</i><span>Betterhalf</span><i>✦</i><span>Malilkids</span><i>✦</i><span>The Kind Club</span><i>✦</i><span>The NU Episode</span><i>✦</i><span>Sekarmekar</span><i>✦</i>
     </div>
     <div class="marquee-set">
-      <span>Nokha</span><i>✦</i><span>Arei Outdoorgear</span><i>✦</i><span>Cartenz Tactical</span><i>✦</i><span>Tracker.id</span><i>✦</i><span>Season Bags</span><i>✦</i><span>Track Bags</span><i>✦</i><span>Capslock Ltd.</span><i>✦</i><span>Papersmooth</span><i>✦</i><span>Flicworld</span><i>✦</i><span>Wadezig</span><i>✦</i><span>KITC</span><i>✦</i><span>SYMA Utilized</span><i>✦</i><span>Manajemen Qalbu</span><i>✦</i><span>MOMMYINDO</span><i>✦</i><span>MB Store</span><i>✦</i><span>New Store</span><i>✦</i><span>Hi Store</span><i>✦</i><span>Terra Beaute</span><i>✦</i><span>Holdstore</span><i>✦</i><span>SJT Company</span><i>✦</i><span>Klab Serru</span><i>✦</i><span>Al_Anbiyaa'</span><i>✦</i><span>Easea</span><i>✦</i><span>Mirra Chollect</span><i>✦</i><span>Bloome Botanical</span><i>✦</i><span>Thenthic</span><i>✦</i><span>Puresoul Bag</span><i>✦</i><span>Super01Store</span><i>✦</i><span>Schouten</span><i>✦</i><span>Fibre First</span><i>✦</i><span>Setiap Hari Production</span><i>✦</i><span>Okinawa Sushi</span><i>✦</i><span>Morenos</span><i>✦</i><span>Habitaas</span><i>✦</i><span>Karsa Land</span><i>✦</i>
+      <span>Nokha</span><i>✦</i><span>Arei Outdoorgear</span><i>✦</i><span>Cartenz Tactical</span><i>✦</i><span>Tracker.id</span><i>✦</i><span>Season Bags</span><i>✦</i><span>Track Bags</span><i>✦</i><span>Capslock Ltd.</span><i>✦</i><span>Papersmooth</span><i>✦</i><span>Flicworld</span><i>✦</i><span>Wadezig</span><i>✦</i><span>KITC</span><i>✦</i><span>SYMA Utilized</span><i>✦</i><span>Manajemen Qalbu</span><i>✦</i><span>MOMMYINDO</span><i>✦</i><span>MB Store</span><i>✦</i><span>New Store</span><i>✦</i><span>Hi Store</span><i>✦</i><span>Terra Beaute</span><i>✦</i><span>Holdstore</span><i>✦</i><span>SJT Company</span><i>✦</i><span>Klab Serru</span><i>✦</i><span>Al_Anbiyaa'</span><i>✦</i><span>Easea</span><i>✦</i><span>Mirra Chollect</span><i>✦</i><span>Bloome Botanical</span><i>✦</i><span>Thenthic</span><i>✦</i><span>Puresoul Bag</span><i>✦</i><span>Super01Store</span><i>✦</i><span>Schouten</span><i>✦</i><span>Fibre First</span><i>✦</i><span>Setiap Hari Production</span><i>✦</i><span>Okinawa Sushi</span><i>✦</i><span>Morenos</span><i>✦</i><span>Habitaas</span><i>✦</i><span>Karsa Land</span><i>✦</i><span>Betterhalf</span><i>✦</i><span>Malilkids</span><i>✦</i><span>The Kind Club</span><i>✦</i><span>The NU Episode</span><i>✦</i><span>Sekarmekar</span><i>✦</i>
     </div>
   </div>
 </div>
@@ -1290,6 +1303,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="period">2026 — <span class="now">Now</span></span>
       </div>
       <div class="row">
+        <span class="brand">Betterhalf <span style="color:var(--faint);font-weight:400">(IDN)</span></span>
+        <span class="role">Digital Growth Solution Architecture</span>
+        <span class="sector">Fashion</span>
+        <span class="period">2026 — <span class="now">Now</span></span>
+      </div>
+      <div class="row">
+        <span class="brand">Malilkids <span style="color:var(--faint);font-weight:400">(IDN)</span></span>
+        <span class="role">Digital Growth Solution Architecture</span>
+        <span class="sector">Mother &amp; Baby</span>
+        <span class="period">2026 — <span class="now">Now</span></span>
+      </div>
+      <div class="row">
+        <span class="brand">The Kind Club <span style="color:var(--faint);font-weight:400">(IDN)</span></span>
+        <span class="role">Digital Growth Solution Architecture</span>
+        <span class="sector">Fashion &middot; Kidswear</span>
+        <span class="period">2026 — <span class="now">Now</span></span>
+      </div>
+      <div class="row">
+        <span class="brand">The NU Episode <span style="color:var(--faint);font-weight:400">(IDN)</span></span>
+        <span class="role">Digital Growth Solution Architecture</span>
+        <span class="sector">Fashion &middot; Women&rsquo;s Wear</span>
+        <span class="period">2026 — <span class="now">Now</span></span>
+      </div>
+      <div class="row">
+        <span class="brand">Sekarmekar <span style="color:var(--faint);font-weight:400">(IDN)</span></span>
+        <span class="role">Digital Growth Solution Architecture</span>
+        <span class="sector">Fashion &middot; Women&rsquo;s Wear</span>
+        <span class="period">2026 — <span class="now">Now</span></span>
+      </div>
+      <div class="row">
         <span class="brand">Bloome Botanical <span style="color:var(--faint);font-weight:400">(AUS)</span></span>
         <span class="role">Digital Marketing Consultant</span>
         <span class="sector">Botanical</span>
@@ -1331,7 +1374,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="sector">F&amp;B</span>
         <span class="period">2012 — 2022</span>
       </div>
-      <div class="index-more"><b>+12 more</b> brands &amp; marketplace seller accounts, ongoing</div>
+      <div class="index-more"><b>+7 more</b> brands &amp; marketplace seller accounts, ongoing</div>
     </div>
   </div>
 </section>
