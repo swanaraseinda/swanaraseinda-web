@@ -407,6 +407,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      19 = 7+7+5, 5+5+5+4, 4x4+3, 2x9+1; garis pemisah di awal tiap baris mati.
      min-width:0 wajib -- tanpa itu label panjang ("TOURISM & RECREATION")
      bikin item melar melewati jatahnya dan barisnya pecah. */
+  /* .collapsed cuma berlaku di HP; di layar lebar aturan ini menihilkannya
+     supaya daftarnya tetap tampil tanpa perlu JS */
+  .announce-list.collapsed{display:flex}
+  .announce-toggle{display:none}
   .announce-list{
     list-style:none;margin:0 auto;padding:0;
     display:flex;flex-wrap:wrap;justify-content:center;
@@ -448,6 +452,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media(max-width:760px){
     .announce-list{max-width:420px;row-gap:16px}
     .announce-list li{flex-basis:calc(100% / 2)}
+    /* 19 nama di 2 kolom = 496px, bikin hero kedorong keluar layar.
+       Di HP daftarnya ditutup dulu, dibuka lewat tombol. */
+    .announce-list.collapsed{display:none}
+    .announce-toggle{
+      display:inline-flex;align-items:center;gap:9px;
+      background:var(--bg-raised);border:1px solid var(--line);border-radius:999px;
+      color:var(--muted);cursor:pointer;padding:9px 16px;
+      font-family:"IBM Plex Mono",ui-monospace,monospace;
+      font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+      transition:border-color .18s ease,color .18s ease;
+    }
+    .announce-toggle:hover,.announce-toggle:focus-visible{border-color:var(--accent);color:var(--ink)}
+    .announce-toggle i{
+      width:6px;height:6px;flex:none;
+      border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+      transform:rotate(45deg) translate(-1px,-1px);transition:transform .22s ease;
+    }
+    .announce-toggle[aria-expanded="true"] i{transform:rotate(-135deg) translate(-1px,-1px)}
     /* :nth-child(n) menyamakan bobot dengan aturan nth-child di breakpoint
        atasnya; tanpa itu garis pemisah dari aturan 5n+1 masih tembus ke HP */
     .announce-list li:nth-child(n){border-left:none;padding:2px 8px}
@@ -856,7 +878,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     line-height:1;padding:4px 7px;font-family:inherit}
   #prodPill .x:hover{color:var(--ink)}
   @media(max-width:620px){#prodPill{left:16px;right:16px}#prodPill .t span{display:none}}
-  @media(prefers-reduced-motion:reduce){#prodPill{transition:none}.nav-prod i{animation:none}}
+  @media(prefers-reduced-motion:reduce){#prodPill{transition:none}.nav-prod i{animation:none}
+    .announce-toggle,.announce-toggle i{transition:none}}
 </style>
 </head>
 <body>
@@ -895,7 +918,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="announce-label"><i></i>Newly onboarded &middot; 2026</span>
     <p class="announce-greet">Welcome aboard<span>.</span></p>
     <p class="announce-sub">Nineteen brands joined the roster this year — and the work starts now.</p>
-    <ul class="announce-list">
+    <ul class="announce-list collapsed" id="annList">
       <li><b>MB Store</b><small>Technology Retail</small></li>
       <li><b>New Store</b><small>Technology Retail</small></li>
       <li><b>Hi Store</b><small>Technology Retail</small></li>
@@ -916,6 +939,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><b>The NU Episode</b><small>Fashion &middot; Women&rsquo;s Wear</small></li>
       <li><b>Sekarmekar</b><small>Fashion &middot; Women&rsquo;s Wear</small></li>
     </ul>
+    <button class="announce-toggle" id="annToggle" type="button"
+            aria-expanded="false" aria-controls="annList">
+      <span class="t">Lihat daftarnya</span><i aria-hidden="true"></i>
+    </button>
+    <noscript><style>
+      /* tanpa JS tombolnya mati, jadi daftarnya dibuka paksa */
+      @media(max-width:760px){
+        .announce-list.collapsed{display:flex}
+        .announce-toggle{display:none}
+      }
+    </style></noscript>
   </div>
 </div>
 
@@ -1490,6 +1524,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       layers[k].srcset = "img/"+n+"-sm.webp 620w, img/"+n+".webp 980w";
       layers[k].src    = "img/"+n+".webp";
     }
+    /* ============ Welcome Aboard: buka-tutup daftar di HP ============
+       Jumlah brand diambil dari DOM, bukan ditulis manual -- jadi kalau nanti
+       nambah klien, angka di tombol ikut sendiri. */
+    (function(){
+      var list = document.getElementById('annList');
+      var btn  = document.getElementById('annToggle');
+      if(!list || !btn) return;
+      var label = btn.querySelector('.t');
+      var n = list.children.length;
+      function sync(){
+        var buka = !list.classList.contains('collapsed');
+        btn.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        label.textContent = buka ? 'Tutup daftar' : 'Lihat ' + n + ' brand';
+      }
+      sync();
+      btn.addEventListener('click', function(){
+        list.classList.toggle('collapsed');
+        sync();
+      });
+    })();
+
     var started=false, cur=0, timers=[];
     function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
